@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const OWNER_EMAIL = 'krupakarsundaram14@gmail.com';
+
   /* =========================================
      1. DYNAMIC FOOTER YEAR
      ========================================= */
@@ -8,85 +10,87 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================
-     2. MOBILE HAMBURGER MENU TOGGLE
+     2. RELIABLE SMOOTH SCROLL FOR ALL ANCHORS
      ========================================= */
-  const hamburger = document.getElementById('hamburger');
-  const navMenu = document.getElementById('nav-menu');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  function toggleMenu(forceClose = false) {
-    const isOpen = forceClose ? false : !navMenu.classList.contains('open');
-    navMenu.classList.toggle('open', isOpen);
-    hamburger.classList.toggle('active', isOpen);
-    hamburger.setAttribute('aria-expanded', String(isOpen));
-  }
-
-  if (hamburger && navMenu) {
-    hamburger.addEventListener('click', () => toggleMenu());
-
-    // Close menu when a navigation link is clicked
-    navLinks.forEach((link) => {
-      link.addEventListener('click', () => toggleMenu(true));
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-      if (
-        navMenu.classList.contains('open') &&
-        !navMenu.contains(e.target) &&
-        !hamburger.contains(e.target)
-      ) {
-        toggleMenu(true);
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
-  }
+  });
 
   /* =========================================
-     3. NAVBAR SCROLL EFFECT & ACTIVE SCROLLSPY
+     3. SCROLL REVEAL & SKILL BAR ANIMATION
      ========================================= */
-  const navbar = document.getElementById('navbar');
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('in-view');
+
+            // Animate skill progress bars inside revealed card
+            const skillFill = entry.target.querySelector('.skill-bar span');
+            if (skillFill && skillFill.dataset.width) {
+              skillFill.style.width = skillFill.dataset.width;
+            }
+          }, index * 65);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  revealElements.forEach((el) => revealObserver.observe(el));
+
+  /* =========================================
+     4. SCROLLSPY (SIDE DOTS + TOP PILLS)
+     ========================================= */
+  const sideDots = document.querySelectorAll('.side-dot');
+  const pillLinks = document.querySelectorAll('.pill-link');
   const sections = document.querySelectorAll('section[id]');
 
-  function updateScrollState() {
+  function updateScrollspy() {
     const scrollY = window.scrollY;
+    let currentSectionId = 'home';
 
-    // Compact navbar background on scroll
-    if (navbar) {
-      navbar.classList.toggle('scrolled', scrollY > 40);
-    }
-
-    // Active Scrollspy
-    let currentSectionId = '';
     sections.forEach((section) => {
-      const sectionTop = section.offsetTop - 130;
+      const sectionTop = section.offsetTop - 180;
       const sectionHeight = section.offsetHeight;
       if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
         currentSectionId = section.getAttribute('id');
       }
     });
 
-    // Highlight bottom section when scrolled to the very bottom
-    if (window.innerHeight + scrollY >= document.body.offsetHeight - 20) {
+    if (window.innerHeight + scrollY >= document.body.offsetHeight - 25) {
       const lastSection = sections[sections.length - 1];
       if (lastSection) currentSectionId = lastSection.getAttribute('id');
     }
 
-    navLinks.forEach((link) => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${currentSectionId}`) {
-        link.classList.add('active');
-      }
+    sideDots.forEach((dot) => {
+      dot.classList.toggle('active', dot.getAttribute('href') === `#${currentSectionId}`);
+    });
+
+    pillLinks.forEach((pill) => {
+      pill.classList.toggle('active', pill.getAttribute('href') === `#${currentSectionId}`);
     });
   }
 
-  window.addEventListener('scroll', updateScrollState, { passive: true });
-  updateScrollState();
+  window.addEventListener('scroll', updateScrollspy, { passive: true });
+  updateScrollspy();
 
   /* =========================================
-     4. INTERACTIVE 3D MOUSE-TILT HOVER EFFECT
+     5. INTERACTIVE 3D MOUSE-TILT EFFECT
      ========================================= */
   const tiltCards = document.querySelectorAll('.tilt-card');
-  const MAX_TILT = 8; // degrees
+  const MAX_TILT = 8;
 
   tiltCards.forEach((card) => {
     const glare = card.querySelector('.tilt-glare');
@@ -102,20 +106,25 @@ document.addEventListener('DOMContentLoaded', () => {
       const rotateX = ((y - centerY) / centerY) * -MAX_TILT;
       const rotateY = ((x - centerX) / centerX) * MAX_TILT;
 
-      card.style.transition = 'transform 0.08s ease-out, border-color 0.3s ease, box-shadow 0.3s ease';
-      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+      card.style.transition =
+        'transform 0.08s ease-out, border-color 0.3s ease, box-shadow 0.3s ease';
+      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(
+        2
+      )}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
 
       if (glare) {
         const percentX = (x / rect.width) * 100;
         const percentY = (y / rect.height) * 100;
         glare.style.opacity = '1';
-        glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(244, 196, 48, 0.18), rgba(255, 255, 255, 0.04) 45%, transparent 72%)`;
+        glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(125, 211, 252, 0.25), rgba(255, 255, 255, 0.05) 45%, transparent 72%)`;
       }
     });
 
     card.addEventListener('mouseleave', () => {
-      card.style.transition = 'transform 0.45s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s ease, box-shadow 0.3s ease';
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      card.style.transition =
+        'transform 0.45s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s ease, box-shadow 0.3s ease';
+      card.style.transform =
+        'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
 
       if (glare) {
         glare.style.opacity = '0';
@@ -124,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* =========================================
-     5. CONTACT FORM VALIDATION
+     6. DIRECT GMAIL CONTACT FORM VALIDATION
      ========================================= */
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
@@ -177,7 +186,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return !errorMessage;
   }
 
-  // Real-time validation on blur and input
   Object.keys(fields).forEach((key) => {
     const field = fields[key];
     field.input.addEventListener('blur', () => validateField(key));
@@ -199,14 +207,31 @@ document.addEventListener('DOMContentLoaded', () => {
         .every(Boolean);
 
       if (!isFormValid) {
-        formStatus.textContent = 'Please fix the highlighted fields above before submitting.';
+        formStatus.textContent = 'Please fix the highlighted fields above before sending.';
         formStatus.classList.add('error');
         return;
       }
 
-      // Simulated successful submission
       const senderName = fields.name.input.value.trim();
-      formStatus.textContent = `Thank you, ${senderName}! Your message has been validated and sent to Krupakar S.`;
+      const senderEmail = fields.email.input.value.trim();
+      const subjectText = fields.subject.input.value.trim();
+      const messageBody = fields.message.input.value.trim();
+
+      const fullSubject = `[Portfolio Contact] ${subjectText}`;
+      const fullBody = `Name: ${senderName}\nEmail: ${senderEmail}\n\nMessage:\n${messageBody}`;
+
+      const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        OWNER_EMAIL
+      )}&su=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(fullBody)}`;
+
+      const popup = window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+      if (!popup) {
+        window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(
+          fullSubject
+        )}&body=${encodeURIComponent(fullBody)}`;
+      }
+
+      formStatus.textContent = `Opening Gmail compose window to ${OWNER_EMAIL}...`;
       formStatus.classList.add('success');
       contactForm.reset();
     });
