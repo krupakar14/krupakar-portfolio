@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | S. Krupakar — Full Stack Developer &amp; Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-Screen Waterfall Background Video -->
+  <div class="video-bg-wrapper" aria-hidden="true">
+    <video autoplay muted loop playsinline id="bg-video">
+      <source src="background.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+  </div>
+
+  <!-- Top-Left Floating Brand (No Full Bar) -->
+  <a href="#home" class="floating-brand" aria-label="Portfolio Home">
+    <span class="brand-dot"></span>
+    Portfolio<span>.</span>
+  </a>
+
+  <!-- Top-Right Barless Floating Quick-Jump Pills -->
+  <nav class="floating-pills" aria-label="Section Quick Links">
+    <a href="#about" class="pill-link">About Info</a>
+    <a href="#skills" class="pill-link">Skills</a>
+    <a href="#projects" class="pill-link">Project Detail</a>
+    <a href="#contact" class="pill-link">Contact</a>
+  </nav>
+
+  <!-- Right-Side Floating Dot Scrollspy -->
+  <nav class="side-nav" aria-label="Section Indicator">
+    <a href="#home" class="side-dot active" data-label="Home" aria-label="Home"></a>
+    <a href="#about" class="side-dot" data-label="About Info" aria-label="About Info"></a>
+    <a href="#skills" class="side-dot" data-label="Skills" aria-label="Skills"></a>
+    <a href="#projects" class="side-dot" data-label="Project Detail" aria-label="Project Detail"></a>
+    <a href="#contact" class="side-dot" data-label="Contact" aria-label="Contact"></a>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="section hero-section">
+      <div class="container">
+        <div class="glass-card hero-card tilt-card reveal">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <span class="badge">2nd Year B.Tech AIML • VSB College of Engineering</span>
+          <h1 class="hero-title">Hi, I'm <span class="aqua-accent">Krupakar S</span></h1>
+          <h2 class="hero-subtitle">Full Stack Developer &amp; Data Analyst</h2>
+          <p class="hero-description">
+            Crafting clean, responsive web experiences and transforming complex datasets into actionable visual stories.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary ripple-btn">Explore Projects</a>
+            <a href="#contact" class="btn btn-outline ripple-btn">Direct Message</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">About Info</span>
+          <h2 class="section-title">About <span class="aqua-accent">Me</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <h3>Who I Am</h3>
+            <p>
+              Aspiring Full Stack Developer and Data Analyst pursuing 2nd-year AIML at
+              <strong>VSB College of Engineering, Coimbatore</strong>, passionate about building
+              responsive web apps and turning raw data into visual insights.
+            </p>
+            <p>
+              I enjoy bridging the gap between intuitive front-end engineering and analytical back-end intelligence—combining modern web standards with Python, Excel, and Power BI workflows.
+            </p>
+          </div>
+
+          <div class="glass-card edu-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="edu-icon" aria-hidden="true">🎓</div>
+            <h3>Education</h3>
+            <div class="edu-item">
+              <span class="edu-year">2nd Year (Ongoing)</span>
+              <h4>B.Tech in Artificial Intelligence &amp; Machine Learning (AIML)</h4>
+              <p class="edu-institution">VSB College of Engineering, Coimbatore</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Tech Stack</span>
+          <h2 class="section-title">Technical <span class="aqua-accent">Skills</span></h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="glass-card skill-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-header">
+              <span class="skill-icon">&lt;/&gt;</span>
+              <h3>HTML</h3>
+            </div>
+            <p>Semantic HTML5 structure, accessibility best practices, and SEO-friendly markup.</p>
+            <div class="skill-bar"><span data-width="92%"></span></div>
+          </div>
+
+          <div class="glass-card skill-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-header">
+              <span class="skill-icon">🎨</span>
+              <h3>CSS</h3>
+            </div>
+            <p>Responsive Flexbox/Grid layouts, modern glassmorphism UI, and smooth animations.</p>
+            <div class="skill-bar"><span data-width="88%"></span></div>
+          </div>
+
+          <div class="glass-card skill-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-header">
+              <span class="skill-icon">⚡</span>
+              <h3>JavaScript</h3>
+            </div>
+            <p>Interactive DOM manipulation, ES6+ logic, event handling, and client-side validation.</p>
+            <div class="skill-bar"><span data-width="84%"></span></div>
+          </div>
+
+          <div class="glass-card skill-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-header">
+              <span class="skill-icon">🐍</span>
+              <h3>Python</h3>
+            </div>
+            <p>Data cleaning, automation scripts, exploratory analysis, and AIML foundations.</p>
+            <div class="skill-bar"><span data-width="86%"></span></div>
+          </div>
+
+          <div class="glass-card skill-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-header">
+              <span class="skill-icon">📊</span>
+              <h3>Power BI</h3>
+            </div>
+            <p>Interactive executive dashboards, DAX measures, KPI tracking, and visual storytelling.</p>
+            <div class="skill-bar"><span data-width="85%"></span></div>
+          </div>
+
+          <div class="glass-card skill-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-header">
+              <span class="skill-icon">📈</span>
+              <h3>Excel</h3>
+            </div>
+            <p>Pivot tables, advanced formulas, data modeling, and structured spreadsheet reporting.</p>
+            <div class="skill-bar"><span data-width="90%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Project Detail</span>
+          <h2 class="section-title">Featured <span class="aqua-accent">Projects</span></h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="glass-card project-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-top">
+              <span class="project-number">01</span>
+              <div class="project-tags">
+                <span>Power BI</span>
+                <span>Excel</span>
+              </div>
+            </div>
+            <h3>Sales &amp; Revenue Insights Dashboard</h3>
+            <p>
+              An interactive business intelligence dashboard analyzing regional sales trends, revenue growth, product category performance, and profit margins from raw Excel datasets.
+            </p>
+            <ul class="project-highlights">
+              <li>Dynamic KPI cards &amp; regional drill-down filters</li>
+              <li>Automated Excel data cleaning &amp; Power Query transformations</li>
+            </ul>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="glass-card project-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-top">
+              <span class="project-number">02</span>
+              <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JS</span>
+              </div>
+            </div>
+            <h3>Personal Portfolio Website</h3>
+            <p>
+              A responsive waterfall glassmorphism portfolio featuring a full-screen ambient video backdrop, 3D mouse-tilt interactive cards, scroll animations, and direct Gmail messaging.
+            </p>
+            <ul class="project-highlights">
+              <li>Zero-dependency vanilla JavaScript 3D physics tilt</li>
+              <li>Glacial aqua &amp; deep waterfall blue glass aesthetic</li>
+            </ul>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="glass-card project-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-top">
+              <span class="project-number">03</span>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>Excel</span>
+              </div>
+            </div>
+            <h3>Student Performance &amp; Attendance Analyzer</h3>
+            <p>
+              A Python-driven analytical tool that processes academic records and attendance logs from Excel sheets to flag at-risk students and summarize class performance metrics.
+            </p>
+            <ul class="project-highlights">
+              <li>Automated attendance threshold alerts &amp; grade distribution</li>
+              <li>Exports clean summary reports back to structured Excel workbooks</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Contact</span>
+          <h2 class="section-title">Get In <span class="aqua-accent">Touch</span></h2>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact Details -->
+          <div class="glass-card contact-info-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <h3>Let's Collaborate</h3>
+            <p>
+              Open to internships, collaborative web development projects, and data analytics opportunities. Reach out directly via Gmail or connect below!
+            </p>
+
+            <div class="contact-links">
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=krupakarsundaram14@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item"
+              >
+                <span class="contact-icon" aria-hidden="true">✉️</span>
+                <div>
+                  <span class="contact-label">Direct Gmail</span>
+                  <span class="contact-value">krupakarsundaram14@gmail.com</span>
+                </div>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/krupakar-sundaram-031a883aa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item"
+              >
+                <span class="contact-icon" aria-hidden="true">💼</span>
+                <div>
+                  <span class="contact-label">LinkedIn</span>
+                  <span class="contact-value">linkedin.com/in/krupakar-sundaram-031a883aa</span>
+                </div>
+              </a>
+
+              <a
+                href="https://github.com/krupakar14"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item"
+              >
+                <span class="contact-icon" aria-hidden="true">🐙</span>
+                <div>
+                  <span class="contact-label">GitHub</span>
+                  <span class="contact-value">github.com/krupakar14</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Direct Gmail Message Form -->
+          <div class="glass-card contact-form-card tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Enter your name"
+                  required
+                />
+                <small class="error-msg" id="name-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Your Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                />
+                <small class="error-msg" id="email-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  placeholder="Project inquiry, internship, or hello"
+                  required
+                />
+                <small class="error-msg" id="subject-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  placeholder="Write your message here..."
+                  required
+                ></textarea>
+                <small class="error-msg" id="message-error"></small>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full ripple-btn">
+                Send Direct Message via Gmail
+              </button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> <strong>Krupakar S</strong>. Built with HTML5, CSS3 &amp; Vanilla JS.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
